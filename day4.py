@@ -8,9 +8,23 @@ def parse(contents: str) -> List[str]:
 def find_cycle(characters: str) -> int:
     for length in range(1, len(characters)):
         for i in range(length):
-            selection = [characters[c] for c in range(i, len(characters), length) if characters[c] != "?"]
-            if len(set(selection)) > 1:
+            chosen = None
+            legal = True
+            for c in range(i, len(characters), length):
+                ch = characters[c]
+                if ch == "?":
+                    continue
+                if chosen is None:
+                    chosen = ch
+                else:
+                    if chosen != ch:
+                        legal = False
+                        break
+            if not legal:
                 break
+            # selection = [characters[c] for c in range(i, len(characters), length) if characters[c] != "?"]
+            # if len(set(selection)) > 1:
+            #     break
         else:
             return length
 
